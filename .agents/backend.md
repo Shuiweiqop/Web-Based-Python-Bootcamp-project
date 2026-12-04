@@ -56,8 +56,11 @@ next to the logic it protects.
   let it **bubble up to the controller**, which turns it into the user-facing response.
   Ref: the `assert*` methods in `RewardPurchaseService`.
 
-The rule underneath both: **`catch` belongs in the service or a job, never swallowed empty.**
-An empty `catch (...) {}` hides a failure you'll never find again — if you catch, you log.
+The rule underneath both: **external failures are caught in the service or a job; domain
+exceptions are caught by the controller, which turns them into the response** (e.g.
+`ExerciseController::submit` maps `CodeGradingUnavailableException` to a 503). Wherever you
+catch, never swallow it empty — an empty `catch (...) {}` hides a failure you'll never find
+again. If you catch, you log.
 
 **Logs are for the person debugging this at 2am — make them greppable and safe:**
 

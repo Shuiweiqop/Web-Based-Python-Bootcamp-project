@@ -10,9 +10,11 @@ Apply the defense rules from [.agents/backend.md](../../.agents/backend.md):
 
 1. Locate the risky operation (external call, DB write, file IO, parsing).
 2. Wrap it in the house pattern: `try { ... } catch (\Throwable $e)` with
-   `Log::error('<action> failed', ['action'=>..., 'input'=>..., 'error'=>$e->getMessage()])`.
+   `Log::error('<domain>.<action>.failed', ['action'=>..., 'input'=>..., 'error'=>$e->getMessage()])`.
    - Include action + relevant inputs + concrete error. NEVER log secrets/passwords/full payloads.
    - Return a graceful `['success' => false, ...]` payload instead of throwing a raw 500.
+   - This wrapping is for external/IO/parse failures only. Domain-rule exceptions (e.g. the
+     `assert*` methods in `RewardPurchaseService`) keep throwing to the controller.
 3. Do not change business behaviour — only add defense and traceability.
 
 Then output a report in EXACTLY this structure:

@@ -80,7 +80,8 @@ class ExerciseSubmissionService
                         (int) $exercise->exercise_id
                     );
                 } catch (\Throwable $e) {
-                    Log::warning('Failed to record exercise daily challenge event', [
+                    Log::warning('exercise.record_daily_challenge.failed', [
+                        'action' => 'recordExerciseCompletion',
                         'student_id' => $student->student_id,
                         'submission_id' => $submission->submission_id,
                         'error' => $e->getMessage(),

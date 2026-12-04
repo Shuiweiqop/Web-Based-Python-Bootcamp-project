@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 # pre-push hook: run the test suite before allowing a push.
-# Enforces the rule in Agent.md: never push untested/red code.
+# Enforces the rule in AGENTS.md: never push untested/red code.
 #
 # Emergency bypass (use sparingly): git push --no-verify
 
