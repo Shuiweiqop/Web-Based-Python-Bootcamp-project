@@ -34,7 +34,7 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|lowercase|email|max:255|unique:'.User::class,
+            'email' => 'required|string|lowercase|email|max:255|unique:' . User::class,
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -66,6 +66,9 @@ class RegisteredUserController extends Controller
 
             return redirect()->route('register.verify-otp')->with('success', 'OTP has been sent to your email!');
         } catch (\Exception $e) {
+            // 加入下面这行代码打印真实报错
+            \Illuminate\Support\Facades\Log::error('OTP Error: ' . $e->getMessage());
+
             return back()->withErrors([
                 'email' => 'Failed to send OTP. Please try again.',
             ])->withInput();

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "CodeLearn 高层运行时架构",
+    "output": ".archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+    "quality_profile": "showcase",
+    "locale": "zh-CN",
+    "repository": {
+      "url": "https://github.com/Shuiweiqop/Web-Based-Python-Bootcamp-project.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "2bf7ae2d04b1fb8221192f6ffc4ae89c856b36ee"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "users", "type": "external", "label": "学生 / 管理员", "sublabel": "浏览器 · PWA",
+      "sources": [{ "path": "resources/js/pwa.js" }] },
+    { "id": "spa", "type": "frontend", "label": "React 19 + Inertia", "sublabel": "页面 · Monaco 编辑器",
+      "sources": [{ "path": "resources/js/app.jsx", "line": 1, "end_line": 40 }] },
+    { "id": "gate", "type": "security", "label": "路由 + 角色中间件", "sublabel": "auth · role · throttle",
+      "sources": [
+        { "path": "routes/web.php", "line": 22, "end_line": 60 },
+        { "path": "app/Http/Middleware/CheckRole.php", "line": 22, "end_line": 63 },
+        { "path": "routes/admin.php", "line": 29, "end_line": 29 }
+      ] },
+    { "id": "controllers", "type": "backend", "label": "Controllers", "sublabel": "薄控制器 · 校验输入",
+      "sources": [
+        { "path": "app/Http/Controllers/ExerciseController.php", "line": 25, "end_line": 67 },
+        { "path": "app/Http/Controllers/StudentTestController.php", "line": 448, "end_line": 465 }
+      ] },
+    { "id": "grading", "type": "backend", "label": "提交与评分服务", "sublabel": "ExerciseSubmissionService",
+      "tag": "服务端评分",
+      "explanation": "答案在服务端评分：编程题交给 Judge0 跑测试用例，拖拽、填空、记忆配对等题型用 Graders 对照答案键评分，前端上报的分数会被忽略。评分在事务开始前完成，之后在一个事务里写入提交记录、课程进度和积分。Judge0 故障时抛出 CodeGradingUnavailableException，返回 503，不会把故障记成零分。",
+      "sources": [
+        { "path": "app/Services/ExerciseSubmissionService.php", "line": 30, "end_line": 74 },
+        { "path": "app/Services/ExerciseSubmissionService.php", "line": 154, "end_line": 187 }
+      ] },
+    { "id": "rewards", "type": "backend", "label": "奖励购买服务", "sublabel": "RewardPurchaseService",
+      "sources": [{ "path": "app/Services/RewardPurchaseService.php", "line": 16, "end_line": 55 }] },
+    { "id": "ai", "type": "backend", "label": "AI 课程生成", "sublabel": "AILessonGeneratorService",
+      "sources": [
+        { "path": "app/Services/AILessonGeneratorService.php", "line": 24, "end_line": 60 },
+        { "path": "routes/admin.php", "line": 129, "end_line": 141 }
+      ] },
+    { "id": "mastery", "type": "backend", "label": "知识追踪 (BKT)", "sublabel": "队列任务 → 掌握度服务",
+      "tag": "异步",
+      "explanation": "UpdateConceptMastery 任务读取提交记录，ConceptMasteryService 在事务中先登记该提交（唯一键防止重复计算），再对每个概念行 lockForUpdate，调用纯函数 BktEngine 用 slip/guess/learn 参数更新 P(掌握)。",
+      "sources": [
+        { "path": "app/Jobs/UpdateConceptMastery.php", "line": 13, "end_line": 85 },
+        { "path": "app/Services/Mastery/ConceptMasteryService.php", "line": 328, "end_line": 360 },
+        { "path": "app/Services/Mastery/BktEngine.php", "line": 54 }
+      ] },
+    { "id": "queue", "type": "messagebus", "label": "数据库队列", "sublabel": "QUEUE_CONNECTION=database",
+      "sources": [
+        { "path": "config/queue.php", "line": 16 },
+        { "path": ".env.example", "line": 38 }
+      ] },
+    { "id": "db", "type": "database", "label": "MySQL / SQLite", "sublabel": "提交 · 积分 · 掌握度",
+      "sources": [
+        { "path": ".env.example", "line": 23 },
+        { "path": "app/Services/ExerciseSubmissionService.php", "line": 50, "end_line": 60 }
+      ] },
+    { "id": "judge0", "type": "external", "label": "Judge0 CE", "sublabel": "Python 3 沙箱执行",
+      "sources": [
+        { "path": "app/Services/Judge0Service.php", "line": 150, "end_line": 180 },
+        { "path": "config/services.php", "line": 37, "end_line": 43 }
+      ] },
+    { "id": "gemini", "type": "external", "label": "Gemini API", "sublabel": "gemini-2.5-flash",
+      "sources": [
+        { "path": "app/Services/AILessonGeneratorService.php", "line": 107, "end_line": 130 },
+        { "path": "config/services.php", "line": 44, "end_line": 46 }
+      ] }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "Laravel 12 应用 (PHP 8.2)", "wraps": ["gate", "controllers", "grading", "rewards", "ai", "mastery"] }
+  ],
+  "connections": [
+    { "id": "u-spa", "from": "users", "to": "spa", "label": "HTTPS", "variant": "emphasis" },
+    { "id": "spa-gate", "from": "spa", "to": "gate", "label": "Inertia / JSON", "variant": "emphasis" },
+    { "id": "gate-ctl", "from": "gate", "to": "controllers", "label": "按角色放行", "variant": "security" },
+    { "id": "ctl-grade", "from": "controllers", "to": "grading", "label": "submit()", "variant": "emphasis" },
+    { "id": "grade-judge", "from": "grading", "to": "judge0", "label": "运行测试用例" },
+    { "id": "grade-db", "from": "grading", "to": "db", "label": "事务写提交" },
+    { "id": "grade-queue", "from": "grading", "to": "queue", "label": "提交后派发", "variant": "dashed" },
+    { "id": "queue-mastery", "from": "queue", "to": "mastery", "label": "worker 执行", "variant": "dashed" },
+    { "id": "mastery-db", "from": "mastery", "to": "db", "label": "锁行更新" },
+    { "id": "ctl-rewards", "from": "controllers", "to": "rewards", "label": "purchase()" },
+    { "id": "rewards-db", "from": "rewards", "to": "db", "label": "lockForUpdate" },
+    { "id": "ctl-ai", "from": "controllers", "to": "ai", "label": "仅管理员" },
+    { "id": "ai-gemini", "from": "ai", "to": "gemini", "label": "generateContent" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "主流程：做题", "items": ["提交 → 服务端评分 → 事务写库", "提交成功后派发 BKT 更新任务，不拖慢响应"] },
+    { "dot": "rose", "title": "数据正确性", "items": ["积分、库存在事务内 lockForUpdate，冲突重试 5 次", "掌握度按提交登记，重复的任务不会重复计算"] },
+    { "dot": "cyan", "title": "外部服务降级", "items": ["Judge0 故障 → 503，不记零分", "未配置 Gemini key 时返回友好提示，生成接口限流 10 次/分"] }
+  ]
+}

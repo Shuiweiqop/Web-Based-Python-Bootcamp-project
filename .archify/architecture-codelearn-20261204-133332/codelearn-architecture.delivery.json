@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e5a2ec5a-3786-40e2-af00-c5e34e89e870",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/candidate.json",
+  "output": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+  "specification": {
+    "sha256": "c6f943fcec68f263782c2bf8b3bffb37d382abc608a6be71319fa1d3f7cc42c0",
+    "bytes": 6705
+  },
+  "artifact": {
+    "sha256": "4fe2c8756e0f5cf15cb6e4d12b7cc42dc52af3e58afeefaba7e30b88da4d3fe7",
+    "bytes": 967754
+  }
+}

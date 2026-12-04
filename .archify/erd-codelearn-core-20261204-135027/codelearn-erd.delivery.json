@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a74293b1-c029-4c0f-abf4-30076b937f78",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/candidate.json",
+  "output": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+  "specification": {
+    "sha256": "d16cbd040948f4296ddf0d058e99009a4e76a270b10b3b9830c905135aee882d",
+    "bytes": 57910
+  },
+  "artifact": {
+    "sha256": "da799a1a0d0c49239c275ba1bdac0cc4759fc554519b89ca1b09fb856fac4899",
+    "bytes": 1124041
+  }
+}

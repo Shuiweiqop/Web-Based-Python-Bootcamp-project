@@ -1,0 +1,1740 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "erd",
+  "quality": "standard",
+  "startedAt": "2026-12-04T05:50:27.969Z",
+  "specification": {
+    "path": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/candidate.json",
+    "sha256": "d16cbd040948f4296ddf0d058e99009a4e76a270b10b3b9830c905135aee882d",
+    "bytes": 57910
+  },
+  "artifact": {
+    "path": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+    "sha256": "da799a1a0d0c49239c275ba1bdac0cc4759fc554519b89ca1b09fb856fac4899",
+    "bytes": 1124041
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "erd",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/candidate.json",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "/home/yixuan/WBLSFB",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "d16cbd040948f4296ddf0d058e99009a4e76a270b10b3b9830c905135aee882d",
+          "bytes": 57910
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 16,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "reg-student",
+                "from": "lesson_registrations",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                651.5,
+                800
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                651.5,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "exsub-ex",
+                "from": "exercise_submissions",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                1180,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lpl-lesson",
+                "from": "learning_path_lessons",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1009.8,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "reg-lesson",
+                "from": "lesson_registrations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1192,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1343,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1343,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1108
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1084
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "reward_catalog",
+              "owner": {
+                "kind": "node",
+                "id": "reward_catalog"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2008,
+              "scale": 0.4631474103585657,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.168326693227091,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 1416,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "erd",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/candidate.json",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "--quality",
+        "standard",
+        "--repo-root",
+        "/home/yixuan/WBLSFB",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "a74293b1-c029-4c0f-abf4-30076b937f78",
+        "ok": true,
+        "command": "deliver",
+        "type": "erd",
+        "input": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/candidate.json",
+        "output": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "specification": {
+          "sha256": "d16cbd040948f4296ddf0d058e99009a4e76a270b10b3b9830c905135aee882d",
+          "bytes": 57910
+        },
+        "artifact": {
+          "sha256": "da799a1a0d0c49239c275ba1bdac0cc4759fc554519b89ca1b09fb856fac4899",
+          "bytes": 1124041
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 16,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "reg-student",
+                "from": "lesson_registrations",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                651.5,
+                800
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                651.5,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "exsub-ex",
+                "from": "exercise_submissions",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                1180,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lpl-lesson",
+                "from": "learning_path_lessons",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1009.8,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "reg-lesson",
+                "from": "lesson_registrations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1192,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1343,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1343,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1108
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1084
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "reward_catalog",
+              "owner": {
+                "kind": "node",
+                "id": "reward_catalog"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2008,
+              "scale": 0.4631474103585657,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.168326693227091,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/Shuiweiqop/Web-Based-Python-Bootcamp-project",
+          "revision": "2bf7ae2d04b1fb8221192f6ffc4ae89c856b36ee",
+          "references": 38
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 441,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "artifact": {
+          "sha256": "da799a1a0d0c49239c275ba1bdac0cc4759fc554519b89ca1b09fb856fac4899",
+          "bytes": 1124041
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship id \"slp-path\" (\"student_learning_paths\" -> \"learning_paths\") crosses relationship id \"reg-student\" (\"lesson_registrations\" -> \"student_profiles\") at [651.5, 800]",
+              "[composition/proper-crossing] standard relationship id \"slp-path\" (\"student_learning_paths\" -> \"learning_paths\") crosses relationship id \"tsub-student\" (\"test_submissions\" -> \"student_profiles\") at [651.5, 789]",
+              "[composition/proper-crossing] standard relationship id \"slp-placement\" (\"student_learning_paths\" -> \"test_submissions\") crosses relationship id \"exsub-ex\" (\"exercise_submissions\" -> \"interactive_exercises\") at [1180, 1400]",
+              "[composition/proper-crossing] standard relationship id \"slp-placement\" (\"student_learning_paths\" -> \"test_submissions\") crosses relationship id \"scm-concept\" (\"student_concept_mastery\" -> \"concepts\") at [1351, 1400]",
+              "[composition/proper-crossing] standard relationship id \"lpl-lesson\" (\"learning_path_lessons\" -> \"lessons\") crosses relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") at [1009.8, 429]",
+              "[composition/proper-crossing] standard relationship id \"reg-lesson\" (\"lesson_registrations\" -> \"lessons\") crosses relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") at [1192, 429]",
+              "[composition/proper-crossing] standard relationship id \"ex-lesson\" (\"interactive_exercises\" -> \"lessons\") crosses relationship id \"tsub-student\" (\"test_submissions\" -> \"student_profiles\") at [1343, 789]",
+              "[composition/proper-crossing] standard relationship id \"ex-lesson\" (\"interactive_exercises\" -> \"lessons\") crosses relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") at [1343, 429]",
+              "[composition/proper-crossing] standard relationship id \"tsub-student\" (\"test_submissions\" -> \"student_profiles\") crosses relationship id \"ans-q\" (\"submission_answers\" -> \"questions\") at [1668, 1108]",
+              "[composition/proper-crossing] standard relationship id \"tsub-student\" (\"test_submissions\" -> \"student_profiles\") crosses relationship id \"ce-ex\" (\"concept_exercise\" -> \"interactive_exercises\") at [1362, 978]",
+              "[composition/proper-crossing] standard relationship id \"tsub-student\" (\"test_submissions\" -> \"student_profiles\") crosses relationship id \"scm-concept\" (\"student_concept_mastery\" -> \"concepts\") at [1351, 789]",
+              "[composition/proper-crossing] standard relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") crosses relationship id \"ans-q\" (\"submission_answers\" -> \"questions\") at [1668, 1084]",
+              "[composition/proper-crossing] standard relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") crosses relationship id \"ce-ex\" (\"concept_exercise\" -> \"interactive_exercises\") at [1362, 978]",
+              "[composition/proper-crossing] standard relationship id \"tsub-path\" (\"test_submissions\" -> \"learning_paths\") crosses relationship id \"scm-concept\" (\"student_concept_mastery\" -> \"concepts\") at [1351, 429]",
+              "[composition/proper-crossing] standard relationship id \"ce-ex\" (\"concept_exercise\" -> \"interactive_exercises\") crosses relationship id \"scm-concept\" (\"student_concept_mastery\" -> \"concepts\") at [1351, 978]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 16
+          },
+          "metrics": {
+            "properCrossings": 15,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 30,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 4.168326693227091,
+            "maxBends": 4,
+            "routesOverSuggestedBends": 9,
+            "maxStretch": 2.082,
+            "routesOverSuggestedStretch": 4,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 109,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "slp-path",
+                  "from": "student_learning_paths",
+                  "to": "learning_paths",
+                  "label": "",
+                  "collectionIndex": 2,
+                  "artifactIndex": 3
+                },
+                "bends": 3,
+                "stretch": 1.062,
+                "directCorridorBlockers": [
+                  {
+                    "id": "learning_path_lessons",
+                    "label": "learning_path_lessons",
+                    "box": [
+                      668.5,
+                      540,
+                      310,
+                      236
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "ex-lesson",
+                  "from": "interactive_exercises",
+                  "to": "lessons",
+                  "label": "",
+                  "collectionIndex": 8,
+                  "artifactIndex": 9
+                },
+                "bends": 3,
+                "stretch": 1.06,
+                "directCorridorBlockers": [
+                  {
+                    "id": "lesson_registrations",
+                    "label": "lesson_registrations",
+                    "box": [
+                      1044,
+                      540,
+                      272,
+                      236
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "test-lesson",
+                  "from": "tests",
+                  "to": "lessons",
+                  "label": "",
+                  "collectionIndex": 11,
+                  "artifactIndex": 12
+                },
+                "bends": 4,
+                "stretch": 2.082,
+                "directCorridorBlockers": [
+                  {
+                    "id": "concepts",
+                    "label": "concepts",
+                    "box": [
+                      1380,
+                      40,
+                      240,
+                      196
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "tsub-test",
+                  "from": "test_submissions",
+                  "to": "tests",
+                  "label": "",
+                  "collectionIndex": 13,
+                  "artifactIndex": 14
+                },
+                "bends": 4,
+                "stretch": 1.488,
+                "directCorridorBlockers": [
+                  {
+                    "id": "questions",
+                    "label": "questions",
+                    "box": [
+                      1712.5,
+                      540,
+                      240,
+                      316
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "tsub-student",
+                  "from": "test_submissions",
+                  "to": "student_profiles",
+                  "label": "",
+                  "collectionIndex": 14,
+                  "artifactIndex": 15
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "tsub-path",
+                  "from": "test_submissions",
+                  "to": "learning_paths",
+                  "label": "推荐路径",
+                  "collectionIndex": 15,
+                  "artifactIndex": 16
+                },
+                "bends": 4,
+                "stretch": 1
+              },
+              {
+                "relationship": {
+                  "id": "ans-q",
+                  "from": "submission_answers",
+                  "to": "questions",
+                  "label": "",
+                  "collectionIndex": 17,
+                  "artifactIndex": 18
+                },
+                "bends": 4,
+                "stretch": 1.53,
+                "directCorridorBlockers": [
+                  {
+                    "id": "test_submissions",
+                    "label": "test_submissions",
+                    "box": [
+                      1681,
+                      900,
+                      303,
+                      416
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "ce-concept",
+                  "from": "concept_exercise",
+                  "to": "concepts",
+                  "label": "",
+                  "collectionIndex": 20,
+                  "artifactIndex": 21
+                },
+                "bends": 4,
+                "stretch": 1.317,
+                "directCorridorBlockers": [
+                  {
+                    "id": "concept_question",
+                    "label": "concept_question",
+                    "box": [
+                      1380,
+                      540,
+                      240,
+                      156
+                    ]
+                  }
+                ]
+              },
+              {
+                "relationship": {
+                  "id": "rec-reward",
+                  "from": "reward_records",
+                  "to": "reward_catalog",
+                  "label": "",
+                  "collectionIndex": 27,
+                  "artifactIndex": 28
+                },
+                "bends": 4,
+                "stretch": 1.478,
+                "directCorridorBlockers": [
+                  {
+                    "id": "student_reward_inventory",
+                    "label": "student_reward_inventory",
+                    "box": [
+                      32,
+                      540,
+                      240,
+                      216
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "reward_catalog"
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 4.168326693227091,
+            "semanticTextCount": 627
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "reg-student",
+                "from": "lesson_registrations",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 6,
+                "artifactIndex": 7
+              },
+              "point": [
+                651.5,
+                800
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-path",
+                "from": "student_learning_paths",
+                "to": "learning_paths",
+                "label": "",
+                "collectionIndex": 2,
+                "artifactIndex": 3
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                651.5,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "exsub-ex",
+                "from": "exercise_submissions",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 9,
+                "artifactIndex": 10
+              },
+              "point": [
+                1180,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "slp-placement",
+                "from": "student_learning_paths",
+                "to": "test_submissions",
+                "label": "分班测试",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                1400
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "lpl-lesson",
+                "from": "learning_path_lessons",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 5,
+                "artifactIndex": 6
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1009.8,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "reg-lesson",
+                "from": "lesson_registrations",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 7,
+                "artifactIndex": 8
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1192,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "point": [
+                1343,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ex-lesson",
+                "from": "interactive_exercises",
+                "to": "lessons",
+                "label": "",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "otherRelationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "point": [
+                1343,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1108
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-student",
+                "from": "test_submissions",
+                "to": "student_profiles",
+                "label": "",
+                "collectionIndex": 14,
+                "artifactIndex": 15
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                789
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ans-q",
+                "from": "submission_answers",
+                "to": "questions",
+                "label": "",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1668,
+                1084
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "point": [
+                1362,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "tsub-path",
+                "from": "test_submissions",
+                "to": "learning_paths",
+                "label": "推荐路径",
+                "collectionIndex": 15,
+                "artifactIndex": 16
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                429
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "id": "ce-ex",
+                "from": "concept_exercise",
+                "to": "interactive_exercises",
+                "label": "",
+                "collectionIndex": 21,
+                "artifactIndex": 22
+              },
+              "otherRelationship": {
+                "id": "scm-concept",
+                "from": "student_concept_mastery",
+                "to": "concepts",
+                "label": "",
+                "collectionIndex": 23,
+                "artifactIndex": 24
+              },
+              "point": [
+                1351,
+                978
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "reward_catalog",
+              "owner": {
+                "kind": "node",
+                "id": "reward_catalog"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": 7.5,
+              "requestedTargetMet": false,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 2008,
+              "scale": 0.4631474103585657,
+              "text": "PK",
+              "detail": "context",
+              "sourceFontPx": 9,
+              "projectedFontPx": 4.168326693227091,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "a74293b1-c029-4c0f-abf4-30076b937f78"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 1177,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "a74293b1-c029-4c0f-abf4-30076b937f78",
+        "artifact": {
+          "path": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+          "sha256": "da799a1a0d0c49239c275ba1bdac0cc4759fc554519b89ca1b09fb856fac4899",
+          "bytes": 1124041
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "codelearn-erd.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.finalize.json",
+    "summaryReceipt": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.finalize-summary.json",
+    "browserCheckReceipt": "/home/yixuan/WBLSFB/.archify/erd-codelearn-core-20261204-135027/codelearn-erd.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-04T05:50:31.221Z",
+  "durationMs": 3252,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "cache-valid"
+  }
+}
