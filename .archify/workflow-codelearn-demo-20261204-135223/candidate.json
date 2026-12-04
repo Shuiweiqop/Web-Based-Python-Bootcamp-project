@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "CodeLearn 面试演示流程（页面 → 后端 → 数据表）",
+    "output": ".archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.html",
+    "quality_profile": "showcase",
+    "locale": "zh-CN",
+    "repository": {
+      "url": "https://github.com/Shuiweiqop/Web-Based-Python-Bootcamp-project.git",
+      "provider": "github", "link_mode": "web",
+      "revision": "2bf7ae2d04b1fb8221192f6ffc4ae89c856b36ee"
+    },
+    "views": [
+      { "id": "onboard", "label": "① 登录与分班", "focus": ["s_login", "b_role", "d_users", "s_place", "b_place", "d_tsub", "s_path", "b_enroll", "d_slp"], "note": "新学生登录后没有学习路径，会被导到分班测试；测试结果推荐路径，接受后写入 student_learning_paths。" },
+      { "id": "grade", "label": "② 做题与评分", "focus": ["s_lesson", "x_judge", "s_submit", "b_grade", "d_exsub"], "note": "Run Code 和 Submit 都把代码送到 Judge0；分数由服务端算，在事务里写库。" },
+      { "id": "bkt", "label": "③ 知识追踪", "focus": ["b_grade", "x_queue", "b_bkt", "d_scm", "s_skills", "a_mastery"], "note": "事务提交后才派发任务；worker 用 BKT 更新每个知识点的掌握度。" },
+      { "id": "shop", "label": "④ 积分商店", "focus": ["p_buy", "p_tx", "p_tables"], "note": "一个事务里锁行：扣积分、减库存、写背包和流水。" },
+      { "id": "admin", "label": "⑤ 管理员", "focus": ["a_ai", "x_gemini", "d_lessons", "a_mastery"], "note": "Gemini 生成课程草稿，审核后发布；学习成效页读取掌握度。" }
+    ]
+  },
+  "lanes": [
+    { "id": "student", "label": "学生操作（页面上点什么）" },
+    { "id": "server", "label": "Laravel 后端" },
+    { "id": "ext", "label": "外部服务 / 队列" },
+    { "id": "db", "label": "读写的数据表" },
+    { "id": "admin", "label": "管理员操作" },
+    { "id": "shop", "label": "积分商店" }
+  ],
+  "phases": [
+    { "id": "ph_onboard", "label": "入门：登录 → 分班 → 选路径", "fromCol": 0, "toCol": 2 },
+    { "id": "ph_learn", "label": "学习：上课 → 做题", "fromCol": 3, "toCol": 4, "variant": "emphasis" },
+    { "id": "ph_feedback", "label": "反馈：掌握度", "fromCol": 5, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["s_login", "s_place", "s_path", "s_lesson", "s_submit", "s_skills"],
+  "nodes": [
+    { "id": "s_login", "lane": "student", "col": 0, "type": "frontend", "label": "登录", "sublabel": "Login",
+      "explanation": "面试说法：同一个登录入口，后端按角色（student / administrator）跳转。学生如果还没有学习路径，Dashboard 会把他转到 Onboarding。",
+      "sources": [{ "path": "app/Http/Controllers/Auth/AuthenticatedSessionController.php", "line": 181, "end_line": 192 }, { "path": "app/Http/Controllers/DashboardController.php", "line": 131, "end_line": 139 }] },
+    { "id": "s_place", "lane": "student", "col": 1, "type": "frontend", "label": "分班测试", "sublabel": "Start Placement Test",
+      "explanation": "面试说法：分班题目都标了知识点，结果不只是给一个等级，而是直接作为知识追踪模型的起点。",
+      "sources": [{ "path": "app/Http/Controllers/Student/OnboardingController.php", "line": 81, "end_line": 90 }] },
+    { "id": "s_path", "lane": "student", "col": 2, "type": "frontend", "label": "接受推荐路径", "sublabel": "Recommended Path",
+      "sources": [{ "path": "app/Http/Controllers/Student/OnboardingController.php", "line": 364, "end_line": 440 }] },
+    { "id": "s_lesson", "lane": "student", "col": 3, "type": "frontend", "label": "上课 + 写代码", "sublabel": "Start this lesson · Run Code",
+      "explanation": "面试说法：Run Code 只是试运行，代码送到 Judge0 沙箱执行，不在自己的服务器上跑；接口有限流。",
+      "sources": [{ "path": "app/Http/Controllers/LessonController.php", "line": 274, "end_line": 330 }, { "path": "app/Http/Controllers/Api/CodeExecutionController.php", "line": 21, "end_line": 59 }] },
+    { "id": "s_submit", "lane": "student", "col": 4, "type": "frontend", "label": "提交练习", "sublabel": "Submit",
+      "sources": [{ "path": "app/Http/Controllers/ExerciseController.php", "line": 25, "end_line": 67 }] },
+    { "id": "s_skills", "lane": "student", "col": 5, "type": "frontend", "label": "我的技能", "sublabel": "My Skills",
+      "explanation": "面试说法：这里显示每个知识点的 P(掌握)。可以指出刚才做的题对应的知识点数值变了。",
+      "sources": [{ "path": "app/Http/Controllers/Student/MasteryController.php", "line": 20, "end_line": 30 }] },
+
+    { "id": "b_role", "lane": "server", "col": 0, "type": "security", "label": "按角色跳转", "sublabel": "无路径 → Onboarding",
+      "sources": [{ "path": "app/Http/Middleware/CheckRole.php", "line": 22, "end_line": 63 }] },
+    { "id": "b_place", "lane": "server", "col": 1, "type": "backend", "label": "评分 + 推荐路径", "sublabel": "RecommendationService",
+      "explanation": "第一次打开结果页时生成推荐，同时派发 placement 任务：给每个知识点建掌握度行、套用分班答案，再冻结为 initial_mastery 基线。",
+      "sources": [{ "path": "app/Http/Controllers/Student/OnboardingController.php", "line": 270, "end_line": 296 }, { "path": "app/Services/LearningPathRecommendationService.php", "line": 16 }] },
+    { "id": "b_enroll", "lane": "server", "col": 2, "type": "backend", "label": "登记学习路径", "sublabel": "assignLearningPath",
+      "sources": [{ "path": "app/Http/Controllers/Student/OnboardingController.php", "line": 414, "end_line": 430 }] },
+    { "id": "b_grade", "lane": "server", "col": 4, "type": "backend", "label": "服务端评分", "sublabel": "ExerciseSubmissionService", "tag": "DB 事务",
+      "explanation": "面试重点：前端上报的分数被忽略。编程题由 Judge0 跑测试用例，其他题型对照服务端答案。评分在事务外做（不让事务等外部接口），再在一个事务里写提交、进度和积分。Judge0 故障返回 503，不记零分。",
+      "sources": [{ "path": "app/Services/ExerciseSubmissionService.php", "line": 30, "end_line": 74 }, { "path": "app/Services/ExerciseSubmissionService.php", "line": 154, "end_line": 187 }] },
+    { "id": "b_bkt", "lane": "server", "col": 5, "type": "backend", "label": "BKT 更新掌握度", "sublabel": "ConceptMasteryService", "tag": "lockForUpdate",
+      "explanation": "面试重点：先在 mastery_processed_submissions 登记这次提交（唯一键，防重复），再逐个知识点锁行，用 BktEngine（纯函数，slip / guess / learn）更新 P(掌握)。",
+      "sources": [{ "path": "app/Services/Mastery/ConceptMasteryService.php", "line": 328, "end_line": 360 }, { "path": "app/Services/Mastery/BktEngine.php", "line": 54 }] },
+
+    { "id": "x_judge", "lane": "ext", "col": 3, "type": "external", "label": "Judge0 CE", "sublabel": "Python 3 沙箱",
+      "sources": [{ "path": "app/Services/Judge0Service.php", "line": 150, "end_line": 180 }] },
+    { "id": "x_queue", "lane": "ext", "col": 5, "type": "messagebus", "label": "数据库队列", "sublabel": "jobs 表",
+      "sources": [{ "path": "config/queue.php", "line": 16 }, { "path": "app/Jobs/UpdateConceptMastery.php", "line": 13, "end_line": 85 }] },
+
+    { "id": "d_users", "lane": "db", "col": 0, "type": "database", "label": "users", "sublabel": "student_profiles",
+      "sources": [{ "path": "database/migrations/0001_01_01_000000_create_users_table.php" }, { "path": "database/migrations/2025_08_13_034109_create_student_profiles_table.php" }] },
+    { "id": "d_tsub", "lane": "db", "col": 1, "type": "database", "label": "test_submissions", "sublabel": "submission_answers",
+      "sources": [{ "path": "database/migrations/2025_09_17_144304_create_test_submissions_table.php" }, { "path": "database/migrations/2025_09_21_130940_create_submission_answers_table.php.php" }] },
+    { "id": "d_slp", "lane": "db", "col": 2, "type": "database", "label": "student_learning_paths",
+      "sources": [{ "path": "database/migrations/2025_11_25_155624_create_student_learning_paths_table.php" }] },
+    { "id": "d_lessons", "lane": "db", "col": 3, "type": "database", "label": "lessons", "sublabel": "lesson_sections",
+      "sources": [{ "path": "database/migrations/2025_08_13_120444_create_lessons_table.php" }, { "path": "database/migrations/2025_12_28_131203_create_lesson_sections_table.php" }] },
+    { "id": "d_exsub", "lane": "db", "col": 4, "type": "database", "label": "exercise_submissions", "sublabel": "lesson_registrations",
+      "sources": [{ "path": "database/migrations/2025_10_04_153002_create_exercise_submissions_table.php" }, { "path": "database/migrations/2025_08_13_120544_create_lesson_registrations_table.php" }] },
+    { "id": "d_scm", "lane": "db", "col": 5, "type": "database", "label": "student_concept_mastery", "sublabel": "mastery_processed_submissions",
+      "sources": [{ "path": "database/migrations/2026_08_16_000004_create_student_concept_mastery_table.php" }, { "path": "database/migrations/2026_08_16_000005_create_mastery_processed_submissions_table.php" }] },
+
+    { "id": "a_ai", "lane": "admin", "col": 3, "type": "frontend", "label": "AI 生成课程", "sublabel": "Create with AI · Publish",
+      "explanation": "面试说法：管理员输入主题和难度，Gemini 生成结构化课程草稿，审核后保存草稿或发布。生成接口每分钟限 10 次；没配置 key 时返回友好提示。",
+      "sources": [{ "path": "app/Http/Controllers/AILessonController.php", "line": 36, "end_line": 110 }, { "path": "routes/admin.php", "line": 129, "end_line": 141 }] },
+    { "id": "x_gemini", "lane": "admin", "col": 4, "type": "external", "label": "Gemini API", "sublabel": "gemini-2.5-flash",
+      "sources": [{ "path": "app/Services/AILessonGeneratorService.php", "line": 107, "end_line": 130 }] },
+    { "id": "a_mastery", "lane": "admin", "col": 5, "type": "frontend", "label": "学习成效", "sublabel": "/admin/mastery",
+      "explanation": "面试说法：当前掌握度减去 initial_mastery，就是可量化的学习增益。这个页面没有导航入口，要直接输入网址。",
+      "sources": [{ "path": "app/Http/Controllers/AdminMasteryController.php", "line": 23, "end_line": 50 }] },
+
+    { "id": "p_buy", "lane": "shop", "col": 3, "type": "frontend", "label": "购买奖励", "sublabel": "Rewards → Inventory",
+      "sources": [{ "path": "app/Http/Controllers/Student/RewardController.php", "line": 146, "end_line": 160 }] },
+    { "id": "p_tx", "lane": "shop", "col": 4, "type": "backend", "label": "RewardPurchaseService", "sublabel": "事务 · 重试 5 次", "tag": "lockForUpdate",
+      "explanation": "面试重点：两个请求同时购买也不会多扣积分或超卖，因为积分和库存行都在事务里加锁；死锁时最多重试 5 次。",
+      "sources": [{ "path": "app/Services/RewardPurchaseService.php", "line": 16, "end_line": 55 }] },
+    { "id": "p_tables", "lane": "shop", "col": 5, "type": "database", "label": "reward_catalog", "sublabel": "inventory · reward_records",
+      "sources": [{ "path": "database/migrations/2025_08_15_040417_create_reward_catalog_table.php" }, { "path": "database/migrations/2025_10_19_133638_create_student_reward_inventory_table.php" }, { "path": "database/migrations/2025_08_15_043654_create_reward_records_table.php" }] }
+  ],
+  "edges": [
+    { "id": "m1", "from": "s_login", "to": "s_place", "label": "无学习路径", "variant": "emphasis", "role": "main" },
+    { "id": "m2", "from": "s_place", "to": "s_path", "label": "看推荐", "variant": "emphasis", "role": "main" },
+    { "id": "m3", "from": "s_path", "to": "s_lesson", "label": "Lessons", "variant": "emphasis", "role": "main" },
+    { "id": "m4", "from": "s_lesson", "to": "s_submit", "variant": "emphasis", "role": "main" },
+    { "id": "m5", "from": "s_submit", "to": "s_skills", "label": "异步更新后", "variant": "emphasis", "role": "main" },
+
+    { "id": "e_login", "from": "s_login", "to": "b_role", "label": "POST /login", "role": "branch" },
+    { "id": "e_users", "from": "b_role", "to": "d_users", "label": "读角色", "role": "branch" },
+    { "id": "e_place", "from": "s_place", "to": "b_place", "label": "提交答案", "role": "branch" },
+    { "id": "e_tsub", "from": "b_place", "to": "d_tsub", "label": "写答案 + 推荐", "role": "branch" },
+    { "id": "e_accept", "from": "s_path", "to": "b_enroll", "label": "accept-path", "role": "branch" },
+    { "id": "e_slp", "from": "b_enroll", "to": "d_slp", "label": "写入", "role": "branch" },
+    { "id": "e_run", "from": "s_lesson", "to": "x_judge", "label": "Run Code", "variant": "dashed", "role": "branch" },
+    { "id": "e_submit", "from": "s_submit", "to": "b_grade", "label": "submit", "role": "branch" },
+    { "id": "e_tests", "from": "b_grade", "to": "x_judge", "label": "跑测试用例", "role": "branch" },
+    { "id": "e_exsub", "from": "b_grade", "to": "d_exsub", "label": "事务写入", "role": "branch" },
+    { "id": "e_dispatch", "from": "b_grade", "to": "x_queue", "label": "提交后派发", "variant": "dashed", "role": "async" },
+    { "id": "e_worker", "from": "x_queue", "to": "b_bkt", "label": "worker", "variant": "dashed", "role": "async" },
+    { "id": "e_scm", "from": "b_bkt", "to": "d_scm", "label": "锁行更新", "fromSide": "right", "toSide": "right", "route": "outside-right" },
+
+    { "id": "e_gen", "from": "a_ai", "to": "x_gemini", "label": "generate", "role": "branch" },
+    { "id": "e_publish", "from": "a_ai", "to": "d_lessons", "label": "Publish", "role": "branch" },
+    { "id": "e_read", "from": "a_mastery", "to": "d_scm", "label": "读掌握度", "role": "branch" },
+
+    { "id": "e_buy", "from": "p_buy", "to": "p_tx", "label": "purchase" },
+    { "id": "e_lock", "from": "p_tx", "to": "p_tables", "label": "扣积分 / 减库存" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "怎么用这张图面试", "items": ["沿第一条泳道从左到右演示页面", "每一步往下看：后端做了什么、写了哪张表", "点节点查看要讲的话；顶部视图按钮分 5 段讲"] },
+    { "dot": "rose", "title": "三个必讲的设计", "items": ["服务端评分：前端分数不可信", "事务提交后才派发 BKT 任务", "积分和库存加锁的事务"] }
+  ]
+}

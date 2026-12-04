@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/candidate.json",
+    "sha256": "426d08f32cd94c42ae85ed46e782e496dee12899083be1371621150eac80773b",
+    "bytes": 14557
+  },
+  "artifact": {
+    "path": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.html",
+    "sha256": "a4677c630538034a94078dfffdc985afd733cd6f154b850594dbc30bedf018ee",
+    "bytes": 990593
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "skipped"
+  },
+  "failedStage": "browser-check",
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "diagnosticSummary": {
+    "total": 1,
+    "shown": 1,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.finalize.json",
+    "summaryReceipt": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.finalize-summary.json",
+    "browserCheckReceipt": "/home/yixuan/WBLSFB/.archify/workflow-codelearn-demo-20261204-135223/codelearn-demo-flow.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 3433,
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  }
+}

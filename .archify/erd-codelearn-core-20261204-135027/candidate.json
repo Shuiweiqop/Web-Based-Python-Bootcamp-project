@@ -1,0 +1,1842 @@
+{
+    "schema_version": 1,
+    "diagram_type": "erd",
+    "meta": {
+        "title": "CodeLearn 核心数据库结构",
+        "locale": "zh-CN",
+        "output": ".archify/erd-codelearn-core-20261204-135027/codelearn-erd.html",
+        "quality_profile": "standard",
+        "repository": {
+            "url": "https://github.com/Shuiweiqop/Web-Based-Python-Bootcamp-project.git",
+            "provider": "github",
+            "link_mode": "web",
+            "revision": "2bf7ae2d04b1fb8221192f6ffc4ae89c856b36ee"
+        },
+        "views": [
+            {
+                "id": "grading",
+                "label": "做题与评分",
+                "focus": [
+                    "interactive_exercises",
+                    "exercise_submissions",
+                    "tests",
+                    "questions",
+                    "test_submissions",
+                    "submission_answers",
+                    "student_profiles"
+                ],
+                "note": "做题写 exercise_submissions，测试写 test_submissions 和每题一行 submission_answers。"
+            },
+            {
+                "id": "bkt",
+                "label": "知识追踪",
+                "focus": [
+                    "concepts",
+                    "concept_question",
+                    "concept_exercise",
+                    "student_concept_mastery",
+                    "mastery_processed_submissions"
+                ],
+                "note": "题目通过带权重的关联表打上知识点；每个学生每个知识点一行掌握度；已处理的提交登记一次，防止重复计算。"
+            },
+            {
+                "id": "rewards",
+                "label": "积分与奖励",
+                "focus": [
+                    "student_profiles",
+                    "reward_catalog",
+                    "student_reward_inventory",
+                    "reward_records"
+                ],
+                "note": "购买时在一个事务里锁行：扣 current_points、减库存、写背包和流水。"
+            },
+            {
+                "id": "onboarding",
+                "label": "分班与学习路径",
+                "focus": [
+                    "test_submissions",
+                    "learning_paths",
+                    "student_learning_paths",
+                    "learning_path_lessons",
+                    "lessons"
+                ],
+                "note": "分班测试的提交记录推荐路径，学生选定后写 student_learning_paths。"
+            }
+        ]
+    },
+    "layout": {
+        "mode": "grid"
+    },
+    "entities": [
+        {
+            "id": "reward_catalog",
+            "label": "reward_catalog",
+            "tag": "奖励",
+            "row": 0,
+            "col": 0,
+            "attributes": [
+                {
+                    "name": "reward_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "name",
+                    "type": "varchar"
+                },
+                {
+                    "name": "description",
+                    "type": "text"
+                },
+                {
+                    "name": "reward_type",
+                    "type": "varchar"
+                },
+                {
+                    "name": "stock_quantity",
+                    "type": "integer"
+                },
+                {
+                    "name": "point_cost",
+                    "type": "integer"
+                },
+                {
+                    "name": "image_url",
+                    "type": "text null"
+                },
+                {
+                    "name": "is_active",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "rarity",
+                    "type": "varchar"
+                },
+                {
+                    "name": "max_owned",
+                    "type": "integer"
+                },
+                {
+                    "name": "apply_instructions",
+                    "type": "text null"
+                },
+                {
+                    "name": "metadata",
+                    "type": "text null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_15_040417_create_reward_catalog_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_10_19_133533_add_fields_to_reward_catalog_table.php"
+                }
+            ]
+        },
+        {
+            "id": "student_reward_inventory",
+            "label": "student_reward_inventory",
+            "tag": "奖励",
+            "row": 1,
+            "col": 0,
+            "attributes": [
+                {
+                    "name": "inventory_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "reward_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "reward_catalog.reward_id"
+                },
+                {
+                    "name": "quantity",
+                    "type": "integer"
+                },
+                {
+                    "name": "obtained_at",
+                    "type": "datetime"
+                },
+                {
+                    "name": "is_equipped",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "equipped_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: student_id + reward_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_10_19_133638_create_student_reward_inventory_table.php"
+                }
+            ]
+        },
+        {
+            "id": "reward_records",
+            "label": "reward_records",
+            "tag": "奖励",
+            "row": 2,
+            "col": 0,
+            "attributes": [
+                {
+                    "name": "record_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "reward_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "reward_catalog.reward_id"
+                },
+                {
+                    "name": "quantity",
+                    "type": "integer"
+                },
+                {
+                    "name": "points_spent",
+                    "type": "integer"
+                },
+                {
+                    "name": "points_changed",
+                    "type": "integer"
+                },
+                {
+                    "name": "issued_by",
+                    "type": "varchar"
+                },
+                {
+                    "name": "issued_at",
+                    "type": "datetime"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "points_before",
+                    "type": "integer"
+                },
+                {
+                    "name": "points_after",
+                    "type": "integer"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_15_043654_create_reward_records_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_10_19_133604_add_fields_to_reward_records_table.php"
+                }
+            ]
+        },
+        {
+            "id": "users",
+            "label": "users",
+            "tag": "账号",
+            "row": 0,
+            "col": 1,
+            "attributes": [
+                {
+                    "name": "user_Id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "name",
+                    "type": "varchar"
+                },
+                {
+                    "name": "email",
+                    "type": "varchar",
+                    "key": "uk"
+                },
+                {
+                    "name": "password",
+                    "type": "varchar"
+                },
+                {
+                    "name": "phone_number",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "profile_picture",
+                    "type": "text null"
+                },
+                {
+                    "name": "role",
+                    "type": "varchar"
+                },
+                {
+                    "name": "email_verified_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "remember_token",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "last_login_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "last_login_ip",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "failed_login_attempts",
+                    "type": "integer"
+                },
+                {
+                    "name": "locked_until",
+                    "type": "datetime null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/0001_01_01_000000_create_users_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_08_17_021147_add_role_to_users_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_16_125830_add_login_tracking_to_users_table.php"
+                }
+            ]
+        },
+        {
+            "id": "student_profiles",
+            "label": "student_profiles",
+            "tag": "账号",
+            "row": 1,
+            "col": 1,
+            "attributes": [
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "user_Id",
+                    "type": "integer",
+                    "key": [
+                        "fk",
+                        "uk"
+                    ],
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "current_points",
+                    "type": "integer"
+                },
+                {
+                    "name": "total_lessons_completed",
+                    "type": "integer"
+                },
+                {
+                    "name": "total_tests_taken",
+                    "type": "integer"
+                },
+                {
+                    "name": "average_score",
+                    "type": "numeric"
+                },
+                {
+                    "name": "streak_days",
+                    "type": "integer"
+                },
+                {
+                    "name": "last_activity_date",
+                    "type": "date null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "equipped_snapshot",
+                    "type": "text null"
+                },
+                {
+                    "name": "lifetime_points",
+                    "type": "integer"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_13_034109_create_student_profiles_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_06_071640_add_equip_snapshot_to_student_profiles.php"
+                }
+            ]
+        },
+        {
+            "id": "learning_paths",
+            "label": "learning_paths",
+            "tag": "学习路径",
+            "row": 0,
+            "col": 2,
+            "attributes": [
+                {
+                    "name": "path_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "title",
+                    "type": "varchar"
+                },
+                {
+                    "name": "description",
+                    "type": "text null"
+                },
+                {
+                    "name": "learning_outcomes",
+                    "type": "text null"
+                },
+                {
+                    "name": "prerequisites",
+                    "type": "text null"
+                },
+                {
+                    "name": "difficulty_level",
+                    "type": "varchar"
+                },
+                {
+                    "name": "estimated_duration_hours",
+                    "type": "integer null"
+                },
+                {
+                    "name": "min_score_required",
+                    "type": "integer"
+                },
+                {
+                    "name": "max_score_required",
+                    "type": "integer"
+                },
+                {
+                    "name": "required_skills",
+                    "type": "text null"
+                },
+                {
+                    "name": "icon",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "color",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "banner_image",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "is_active",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "is_featured",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "display_order",
+                    "type": "integer"
+                },
+                {
+                    "name": "created_by",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "updated_by",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "deleted_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_11_19_134750_create_learning_paths_table.php"
+                }
+            ]
+        },
+        {
+            "id": "learning_path_lessons",
+            "label": "learning_path_lessons",
+            "tag": "学习路径",
+            "row": 1,
+            "col": 2,
+            "attributes": [
+                {
+                    "name": "path_lesson_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "path_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "learning_paths.path_id"
+                },
+                {
+                    "name": "lesson_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "lessons.lesson_id"
+                },
+                {
+                    "name": "sequence_order",
+                    "type": "integer"
+                },
+                {
+                    "name": "is_required",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "unlock_after_previous",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "estimated_duration_minutes",
+                    "type": "integer null"
+                },
+                {
+                    "name": "path_specific_notes",
+                    "type": "text null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: path_id + lesson_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_11_22_140030_create_learning_path_lessons_table_complete.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_19_134806_create_learning_path_lessons_table.php"
+                }
+            ]
+        },
+        {
+            "id": "student_learning_paths",
+            "label": "student_learning_paths",
+            "tag": "学习路径",
+            "row": 2,
+            "col": 2,
+            "attributes": [
+                {
+                    "name": "student_path_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "path_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "learning_paths.path_id"
+                },
+                {
+                    "name": "placement_test_submission_id",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "test_submissions.submission_id"
+                },
+                {
+                    "name": "assigned_by_user_id",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "recommendation_score",
+                    "type": "numeric null"
+                },
+                {
+                    "name": "recommendation_reason",
+                    "type": "text null"
+                },
+                {
+                    "name": "target_completion_date",
+                    "type": "date null"
+                },
+                {
+                    "name": "status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "progress_percent",
+                    "type": "integer"
+                },
+                {
+                    "name": "is_primary",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "assigned_by",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "assigned_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "started_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "completed_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "last_activity_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "notes",
+                    "type": "text null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "deleted_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "completion_reward_granted",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "initial_skill_assessment",
+                    "type": "text null"
+                }
+            ],
+            "sublabel": "唯一: student_id + path_id + status",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_11_25_155624_create_student_learning_paths_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_27_022836_add_recommendation_fields_to_student_learning_paths_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_12_05_100351_completion_reward_granted_to_student_learning__path.php"
+                }
+            ]
+        },
+        {
+            "id": "lessons",
+            "label": "lessons",
+            "tag": "课程与练习",
+            "row": 0,
+            "col": 3,
+            "attributes": [
+                {
+                    "name": "lesson_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "title",
+                    "type": "varchar"
+                },
+                {
+                    "name": "content",
+                    "type": "text null"
+                },
+                {
+                    "name": "difficulty",
+                    "type": "varchar"
+                },
+                {
+                    "name": "estimated_duration",
+                    "type": "integer null"
+                },
+                {
+                    "name": "video_url",
+                    "type": "text null"
+                },
+                {
+                    "name": "status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "completion_reward_points",
+                    "type": "integer"
+                },
+                {
+                    "name": "required_exercises",
+                    "type": "integer"
+                },
+                {
+                    "name": "required_tests",
+                    "type": "integer"
+                },
+                {
+                    "name": "min_exercise_score_percent",
+                    "type": "numeric"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "created_by",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "content_type",
+                    "type": "varchar"
+                },
+                {
+                    "name": "ai_generated",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "ai_source_url",
+                    "type": "text null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_13_120444_create_lessons_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_09_22_061433_add_created_by_to_lessons_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_10_12_075706_add_content_type_to_lessons_table.php.php"
+                }
+            ]
+        },
+        {
+            "id": "lesson_registrations",
+            "label": "lesson_registrations",
+            "tag": "课程与练习",
+            "row": 1,
+            "col": 3,
+            "attributes": [
+                {
+                    "name": "registration_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "lesson_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "lessons.lesson_id"
+                },
+                {
+                    "name": "registration_status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "exercises_completed",
+                    "type": "integer"
+                },
+                {
+                    "name": "tests_passed",
+                    "type": "integer"
+                },
+                {
+                    "name": "completion_points_awarded",
+                    "type": "integer"
+                },
+                {
+                    "name": "completed_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: student_id + lesson_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_13_120544_create_lesson_registrations_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_10_19_085456_change_completion_points_awarded_to_integer_in_lesson_registrations.php"
+                }
+            ]
+        },
+        {
+            "id": "interactive_exercises",
+            "label": "interactive_exercises",
+            "tag": "课程与练习",
+            "row": 2,
+            "col": 3,
+            "attributes": [
+                {
+                    "name": "exercise_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "lesson_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "lessons.lesson_id"
+                },
+                {
+                    "name": "title",
+                    "type": "varchar"
+                },
+                {
+                    "name": "description",
+                    "type": "text null"
+                },
+                {
+                    "name": "exercise_type",
+                    "type": "varchar null"
+                },
+                {
+                    "name": "asset_url",
+                    "type": "text null"
+                },
+                {
+                    "name": "max_score",
+                    "type": "integer"
+                },
+                {
+                    "name": "time_limit_sec",
+                    "type": "integer null"
+                },
+                {
+                    "name": "is_active",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "starter_code",
+                    "type": "text null"
+                },
+                {
+                    "name": "solution",
+                    "type": "text null"
+                },
+                {
+                    "name": "content",
+                    "type": "text null"
+                },
+                {
+                    "name": "created_by",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "users.user_Id"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "difficulty",
+                    "type": "varchar"
+                },
+                {
+                    "name": "enable_live_editor",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "test_cases",
+                    "type": "text null"
+                },
+                {
+                    "name": "coding_instructions",
+                    "type": "text null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_13_120643_create_interactive_exercises_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_08_25_024442_add_missing_columns_to_interactive_exercises_table.php"
+                }
+            ]
+        },
+        {
+            "id": "exercise_submissions",
+            "label": "exercise_submissions",
+            "tag": "课程与练习",
+            "row": 3,
+            "col": 3,
+            "attributes": [
+                {
+                    "name": "submission_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "exercise_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "interactive_exercises.exercise_id"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "score",
+                    "type": "integer"
+                },
+                {
+                    "name": "time_taken",
+                    "type": "integer null"
+                },
+                {
+                    "name": "completed",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "answer_data",
+                    "type": "text null"
+                },
+                {
+                    "name": "submitted_at",
+                    "type": "datetime"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_10_04_153002_create_exercise_submissions_table.php"
+                },
+                {
+                    "path": "database/migrations/2026_05_05_130538_add_performance_indexes.php"
+                }
+            ]
+        },
+        {
+            "id": "concepts",
+            "label": "concepts",
+            "tag": "知识追踪",
+            "row": 0,
+            "col": 4,
+            "attributes": [
+                {
+                    "name": "concept_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "slug",
+                    "type": "varchar",
+                    "key": "uk"
+                },
+                {
+                    "name": "name",
+                    "type": "varchar"
+                },
+                {
+                    "name": "description",
+                    "type": "text null"
+                },
+                {
+                    "name": "parent_id",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "concepts.concept_id"
+                },
+                {
+                    "name": "display_order",
+                    "type": "integer"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2026_08_16_000001_create_concepts_table.php"
+                }
+            ]
+        },
+        {
+            "id": "concept_question",
+            "label": "concept_question",
+            "tag": "知识追踪",
+            "row": 1,
+            "col": 4,
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "concept_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "concepts.concept_id"
+                },
+                {
+                    "name": "question_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "questions.question_id"
+                },
+                {
+                    "name": "weight",
+                    "type": "numeric"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: concept_id + question_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2026_08_16_000002_create_concept_question_table.php"
+                }
+            ]
+        },
+        {
+            "id": "concept_exercise",
+            "label": "concept_exercise",
+            "tag": "知识追踪",
+            "row": 2,
+            "col": 4,
+            "attributes": [
+                {
+                    "name": "id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "concept_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "concepts.concept_id"
+                },
+                {
+                    "name": "exercise_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "interactive_exercises.exercise_id"
+                },
+                {
+                    "name": "weight",
+                    "type": "numeric"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: concept_id + exercise_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2026_08_16_000003_create_concept_exercise_table.php"
+                }
+            ]
+        },
+        {
+            "id": "student_concept_mastery",
+            "label": "student_concept_mastery",
+            "tag": "知识追踪",
+            "row": 3,
+            "col": 4,
+            "attributes": [
+                {
+                    "name": "mastery_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "concept_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "concepts.concept_id"
+                },
+                {
+                    "name": "mastery",
+                    "type": "numeric"
+                },
+                {
+                    "name": "confidence",
+                    "type": "numeric"
+                },
+                {
+                    "name": "attempts",
+                    "type": "integer"
+                },
+                {
+                    "name": "correct",
+                    "type": "integer"
+                },
+                {
+                    "name": "initial_mastery",
+                    "type": "numeric null"
+                },
+                {
+                    "name": "last_evidence_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: student_id + concept_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2026_08_16_000004_create_student_concept_mastery_table.php"
+                }
+            ]
+        },
+        {
+            "id": "mastery_processed_submissions",
+            "label": "mastery_processed_submissions",
+            "tag": "知识追踪",
+            "row": 4,
+            "col": 4,
+            "attributes": [
+                {
+                    "name": "processed_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "source",
+                    "type": "varchar"
+                },
+                {
+                    "name": "submission_id",
+                    "type": "integer"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer null"
+                },
+                {
+                    "name": "processed_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: source + submission_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2026_08_16_000005_create_mastery_processed_submissions_table.php"
+                }
+            ]
+        },
+        {
+            "id": "tests",
+            "label": "tests",
+            "tag": "测试",
+            "row": 0,
+            "col": 5,
+            "attributes": [
+                {
+                    "name": "test_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "lesson_id",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "lessons.lesson_id"
+                },
+                {
+                    "name": "title",
+                    "type": "varchar"
+                },
+                {
+                    "name": "description",
+                    "type": "text null"
+                },
+                {
+                    "name": "instructions",
+                    "type": "text null"
+                },
+                {
+                    "name": "time_limit",
+                    "type": "integer null"
+                },
+                {
+                    "name": "max_attempts",
+                    "type": "integer"
+                },
+                {
+                    "name": "passing_score",
+                    "type": "integer"
+                },
+                {
+                    "name": "shuffle_questions",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "show_results_immediately",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "allow_review",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "order",
+                    "type": "integer"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "test_type",
+                    "type": "varchar"
+                },
+                {
+                    "name": "skill_tags",
+                    "type": "text null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_08_13_120727_create_tests_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_20_030720_add_test_type_to_tests_table.php.php"
+                },
+                {
+                    "path": "database/migrations/2026_01_06_082924_make_lesson_id_nullable_in_tests_table.php"
+                }
+            ]
+        },
+        {
+            "id": "questions",
+            "label": "questions",
+            "tag": "测试",
+            "row": 1,
+            "col": 5,
+            "attributes": [
+                {
+                    "name": "question_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "test_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "tests.test_id"
+                },
+                {
+                    "name": "type",
+                    "type": "varchar"
+                },
+                {
+                    "name": "question_text",
+                    "type": "text"
+                },
+                {
+                    "name": "code_snippet",
+                    "type": "text null"
+                },
+                {
+                    "name": "correct_answer",
+                    "type": "text"
+                },
+                {
+                    "name": "explanation",
+                    "type": "text null"
+                },
+                {
+                    "name": "points",
+                    "type": "integer"
+                },
+                {
+                    "name": "difficulty_level",
+                    "type": "integer"
+                },
+                {
+                    "name": "order",
+                    "type": "integer"
+                },
+                {
+                    "name": "metadata",
+                    "type": "text null"
+                },
+                {
+                    "name": "status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sources": [
+                {
+                    "path": "database/migrations/2025_09_21_130812_create_questions_table.php.php"
+                }
+            ]
+        },
+        {
+            "id": "test_submissions",
+            "label": "test_submissions",
+            "tag": "测试",
+            "row": 2,
+            "col": 5,
+            "attributes": [
+                {
+                    "name": "submission_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "test_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "tests.test_id"
+                },
+                {
+                    "name": "student_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "student_profiles.student_id"
+                },
+                {
+                    "name": "attempt_number",
+                    "type": "integer"
+                },
+                {
+                    "name": "started_at",
+                    "type": "datetime"
+                },
+                {
+                    "name": "submitted_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "time_spent",
+                    "type": "integer null"
+                },
+                {
+                    "name": "score",
+                    "type": "numeric null"
+                },
+                {
+                    "name": "total_questions",
+                    "type": "integer"
+                },
+                {
+                    "name": "correct_answers",
+                    "type": "integer"
+                },
+                {
+                    "name": "status",
+                    "type": "varchar"
+                },
+                {
+                    "name": "metadata",
+                    "type": "text null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "recommended_path_id",
+                    "type": "integer null",
+                    "key": "fk",
+                    "references": "learning_paths.path_id"
+                },
+                {
+                    "name": "is_completed",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "is_placement_test",
+                    "type": "tinyint(1)"
+                },
+                {
+                    "name": "recommendation_confidence",
+                    "type": "numeric null"
+                },
+                {
+                    "name": "recommendation_message",
+                    "type": "text null"
+                }
+            ],
+            "sublabel": "唯一: test_id + student_id + attempt_number",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_09_17_144304_create_test_submissions_table.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_20_042614_add_recommendation_fields_to_test_submissions_table.php.php"
+                },
+                {
+                    "path": "database/migrations/2025_11_26_055834_add_is_completed_to_test_submissions_table.php"
+                }
+            ]
+        },
+        {
+            "id": "submission_answers",
+            "label": "submission_answers",
+            "tag": "测试",
+            "row": 3,
+            "col": 5,
+            "attributes": [
+                {
+                    "name": "answer_id",
+                    "type": "integer",
+                    "key": "pk"
+                },
+                {
+                    "name": "submission_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "test_submissions.submission_id"
+                },
+                {
+                    "name": "question_id",
+                    "type": "integer",
+                    "key": "fk",
+                    "references": "questions.question_id"
+                },
+                {
+                    "name": "answer_text",
+                    "type": "text null"
+                },
+                {
+                    "name": "selected_options",
+                    "type": "text null"
+                },
+                {
+                    "name": "code_answer",
+                    "type": "text null"
+                },
+                {
+                    "name": "execution_output",
+                    "type": "text null"
+                },
+                {
+                    "name": "is_correct",
+                    "type": "tinyint(1) null"
+                },
+                {
+                    "name": "points_earned",
+                    "type": "numeric"
+                },
+                {
+                    "name": "feedback",
+                    "type": "text null"
+                },
+                {
+                    "name": "answered_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "metadata",
+                    "type": "text null"
+                },
+                {
+                    "name": "created_at",
+                    "type": "datetime null"
+                },
+                {
+                    "name": "updated_at",
+                    "type": "datetime null"
+                }
+            ],
+            "sublabel": "唯一: submission_id + question_id",
+            "sources": [
+                {
+                    "path": "database/migrations/2025_09_21_130940_create_submission_answers_table.php.php"
+                }
+            ]
+        }
+    ],
+    "relationships": [
+        {
+            "id": "profile-user",
+            "from": "student_profiles",
+            "to": "users",
+            "fromCardinality": "one",
+            "toCardinality": "one"
+        },
+        {
+            "id": "slp-student",
+            "from": "student_learning_paths",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "slp-path",
+            "from": "student_learning_paths",
+            "to": "learning_paths",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "slp-placement",
+            "from": "student_learning_paths",
+            "to": "test_submissions",
+            "label": "分班测试",
+            "fromCardinality": "many",
+            "toCardinality": "one",
+            "toOptional": true
+        },
+        {
+            "id": "lpl-path",
+            "from": "learning_path_lessons",
+            "to": "learning_paths",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "lpl-lesson",
+            "from": "learning_path_lessons",
+            "to": "lessons",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "reg-student",
+            "from": "lesson_registrations",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "reg-lesson",
+            "from": "lesson_registrations",
+            "to": "lessons",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "ex-lesson",
+            "from": "interactive_exercises",
+            "to": "lessons",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "exsub-ex",
+            "from": "exercise_submissions",
+            "to": "interactive_exercises",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "exsub-student",
+            "from": "exercise_submissions",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "test-lesson",
+            "from": "tests",
+            "to": "lessons",
+            "fromCardinality": "many",
+            "toCardinality": "one",
+            "toOptional": true
+        },
+        {
+            "id": "q-test",
+            "from": "questions",
+            "to": "tests",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "tsub-test",
+            "from": "test_submissions",
+            "to": "tests",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "tsub-student",
+            "from": "test_submissions",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "tsub-path",
+            "from": "test_submissions",
+            "to": "learning_paths",
+            "label": "推荐路径",
+            "fromCardinality": "many",
+            "toCardinality": "one",
+            "toOptional": true
+        },
+        {
+            "id": "ans-sub",
+            "from": "submission_answers",
+            "to": "test_submissions",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "ans-q",
+            "from": "submission_answers",
+            "to": "questions",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "cq-concept",
+            "from": "concept_question",
+            "to": "concepts",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "cq-q",
+            "from": "concept_question",
+            "to": "questions",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "ce-concept",
+            "from": "concept_exercise",
+            "to": "concepts",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "ce-ex",
+            "from": "concept_exercise",
+            "to": "interactive_exercises",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "scm-student",
+            "from": "student_concept_mastery",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "scm-concept",
+            "from": "student_concept_mastery",
+            "to": "concepts",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "inv-student",
+            "from": "student_reward_inventory",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "inv-reward",
+            "from": "student_reward_inventory",
+            "to": "reward_catalog",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "rec-student",
+            "from": "reward_records",
+            "to": "student_profiles",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        },
+        {
+            "id": "rec-reward",
+            "from": "reward_records",
+            "to": "reward_catalog",
+            "fromCardinality": "many",
+            "toCardinality": "one"
+        }
+    ],
+    "cards": [
+        {
+            "dot": "cyan",
+            "title": "怎么读",
+            "items": [
+                "主键都叫 {实体}_id（users 是 user_Id），不是 id",
+                "字段类型取自 SQLite（测试/e2e 用的库），MySQL 中显示会不同",
+                "created_by / updated_by 等审计外键只标在字段上，没有画线"
+            ]
+        },
+        {
+            "dot": "amber",
+            "title": "没有外键的关联",
+            "items": [
+                "mastery_processed_submissions 用 source + submission_id 指向练习或测试提交，靠唯一键保证每次提交只算一次",
+                "concepts.parent_id 自引用，用来组成知识点树"
+            ]
+        },
+        {
+            "dot": "emerald",
+            "title": "范围",
+            "items": [
+                "只画 21 张核心表；论坛、通知、每日挑战、AI 日志、队列和缓存表未画"
+            ]
+        }
+    ]
+}

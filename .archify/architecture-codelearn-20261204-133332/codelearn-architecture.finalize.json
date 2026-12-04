@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "skipped",
+  "type": "architecture",
+  "quality": "showcase",
+  "startedAt": "2026-12-04T05:33:32.478Z",
+  "specification": {
+    "path": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/candidate.json",
+    "sha256": "c6f943fcec68f263782c2bf8b3bffb37d382abc608a6be71319fa1d3f7cc42c0",
+    "bytes": 6705
+  },
+  "artifact": {
+    "path": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+    "sha256": "4fe2c8756e0f5cf15cb6e4d12b7cc42dc52af3e58afeefaba7e30b88da4d3fe7",
+    "bytes": 967754
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/candidate.json",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/yixuan/WBLSFB",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "c6f943fcec68f263782c2bf8b3bffb37d382abc608a6be71319fa1d3f7cc42c0",
+          "bytes": 6705
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 12655,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "deliver",
+        "architecture",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/candidate.json",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "--quality",
+        "showcase",
+        "--repo-root",
+        "/home/yixuan/WBLSFB",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "e5a2ec5a-3786-40e2-af00-c5e34e89e870",
+        "ok": true,
+        "command": "deliver",
+        "type": "architecture",
+        "input": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/candidate.json",
+        "output": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "specification": {
+          "sha256": "c6f943fcec68f263782c2bf8b3bffb37d382abc608a6be71319fa1d3f7cc42c0",
+          "bytes": 6705
+        },
+        "artifact": {
+          "sha256": "4fe2c8756e0f5cf15cb6e4d12b7cc42dc52af3e58afeefaba7e30b88da4d3fe7",
+          "bytes": 967754
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "showcase",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 0
+        },
+        "evidence": {
+          "verified": true,
+          "repository": "https://github.com/Shuiweiqop/Web-Based-Python-Bootcamp-project",
+          "revision": "2bf7ae2d04b1fb8221192f6ffc4ae89c856b36ee",
+          "references": 23
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 184,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "check",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "artifact": {
+          "sha256": "4fe2c8756e0f5cf15cb6e4d12b7cc42dc52af3e58afeefaba7e30b88da4d3fe7",
+          "bytes": 967754
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "showcase",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 0
+          },
+          "metrics": {
+            "properCrossings": 0,
+            "resolvedCrossovers": 1,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 6.3,
+            "desktopReadabilityIssues": 0,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 6.739130434782608,
+            "maxBends": 3,
+            "routesOverSuggestedBends": 1,
+            "maxStretch": 1.163,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 16,
+            "minInteriorSegmentPx": 96.8,
+            "shortSegmentCount": 0,
+            "shortEndpointSegmentCount": 0,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [
+              {
+                "left": {
+                  "id": "grade-db",
+                  "from": "grading",
+                  "to": "db",
+                  "label": "事务写提交",
+                  "collectionIndex": 5,
+                  "artifactIndex": 6
+                },
+                "right": {
+                  "id": "ai-gemini",
+                  "from": "ai",
+                  "to": "gemini",
+                  "label": "generateContent",
+                  "collectionIndex": 12,
+                  "artifactIndex": 13
+                },
+                "point": [
+                  735,
+                  770
+                ]
+              }
+            ],
+            "detours": [
+              {
+                "relationship": {
+                  "id": "rewards-db",
+                  "from": "rewards",
+                  "to": "db",
+                  "label": "lockForUpdate",
+                  "collectionIndex": 10,
+                  "artifactIndex": 11
+                },
+                "bends": 3,
+                "stretch": 1.163
+              }
+            ]
+          },
+          "leadingSpace": {
+            "measured": true,
+            "emptyTopPx": 48,
+            "emptyTopRatio": 0.05,
+            "occupiedTop": 48,
+            "viewBoxTop": 0,
+            "canvasHeight": 964,
+            "typicalNodeHeight": 60,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": 7.5,
+            "requestedTargetMet": false,
+            "hardFloorPx": 6,
+            "hardFloorMet": true,
+            "minimumOwner": {
+              "kind": "boundary",
+              "id": null
+            },
+            "minimumSourceTextPx": 9,
+            "minimumProjectedTextPx": 6.739130434782608,
+            "semanticTextCount": 38
+          },
+          "issues": []
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "e5a2ec5a-3786-40e2-af00-c5e34e89e870"
+      }
+    },
+    "browser-check": {
+      "status": "skipped",
+      "exitCode": 2,
+      "durationMs": 442,
+      "command": [
+        "/usr/bin/node",
+        "/home/yixuan/.claude/skills/archify/bin/archify.mjs",
+        "browser-check",
+        "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "skipped",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "e5a2ec5a-3786-40e2-af00-c5e34e89e870",
+        "artifact": {
+          "path": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html",
+          "sha256": "4fe2c8756e0f5cf15cb6e4d12b7cc42dc52af3e58afeefaba7e30b88da4d3fe7",
+          "bytes": 967754
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "unavailable",
+          "executable": null
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/chrome-unavailable",
+            "severity": "warning",
+            "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+            "subject": {
+              "artifact": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html"
+            },
+            "evidence": {
+              "executable": null
+            },
+            "supportedFixes": [
+              "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "skipped",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": []
+        },
+        "themeStates": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "readability": {
+          "status": "skipped",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": []
+        },
+        "viewerChrome": {
+          "status": "skipped",
+          "viewports": []
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "codelearn-architecture.browser-check.json",
+          "files": []
+        },
+        "error": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path."
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/chrome-unavailable",
+      "severity": "warning",
+      "message": "No supported browser found. Install Chrome/Chromium (or Microsoft Edge), or set ARCHIFY_CHROME to its executable path.",
+      "subject": {
+        "artifact": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.html"
+      },
+      "evidence": {
+        "executable": null
+      },
+      "supportedFixes": [
+        "set ARCHIFY_CHROME to a Chrome/Chromium executable (or Microsoft Edge) and rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.finalize.json",
+    "summaryReceipt": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.finalize-summary.json",
+    "browserCheckReceipt": "/home/yixuan/WBLSFB/.archify/architecture-codelearn-20261204-133332/codelearn-architecture.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-12-04T05:33:45.885Z",
+  "durationMs": 13406,
+  "update": {
+    "status": "unavailable",
+    "installedVersion": null,
+    "availableVersion": null,
+    "releaseNotes": null,
+    "checkedAt": null,
+    "source": null,
+    "noticeRequired": false,
+    "noticeText": null,
+    "reason": "timeout"
+  }
+}
