@@ -2,7 +2,8 @@
 
 Web-based Python learning platform for students + admins (lessons, gamified
 exercises, AI-authored lessons, forum). **Laravel 12 + Inertia 2 + React 19.**
-Package managers: **composer** (PHP), **npm** (JS). Shell here: **PowerShell on Windows**.
+Package managers: **composer** (PHP), **npm** (JS). Shell here: **bash in WSL Ubuntu** — the
+repo lives in WSL; Windows-side XAMPP/MariaDB is reachable at `127.0.0.1` (WSL mirrored networking).
 
 ## Read the file your task touches. When unsure, read it.
 
@@ -75,8 +76,8 @@ it sweep unrelated files into your diff. That is scope creep with a formatter's 
 
 ## Never edit generated files
 
-`ziggy-routes.js`, `package-lock.json`, `composer.lock`, `public/build/*`. They're outputs —
-edit the source and regenerate. Secrets live only in `.env` (template: [.env.example](.env.example)).
+`resources/js/ziggy.js`, `package-lock.json`, `composer.lock`, `public/build/*`. They're outputs —
+edit the source and regenerate (`ziggy.js`: `php artisan ziggy:generate`). Secrets live only in `.env` (template: [.env.example](.env.example)).
 
 ## If none of this matches your task
 
@@ -85,4 +86,12 @@ points/grades/inventory logic is far more expensive than a question.
 
 Human overview: [README.md](README.md) · running scratchpad of gotchas: [NOTES.md](NOTES.md) ·
 command macros: [.claude/commands/](.claude/commands/) (`/make_safe_api`, `/debug_log`).
-No parent or sibling AGENTS.md exists — this file is authoritative.
+The sibling `../meeting-ai-platform/AGENTS.md` belongs to a separate project and does not apply
+here; inside this repo, this file is authoritative.
+
+## Maintaining these rules
+
+When you break a rule or hit a new pitfall, **propose** the rule change and its reason — the
+user confirms before anything is edited. Never edit AGENTS.md or `.agents/*.md` on your own;
+write the proposal in your reply instead. Every new rule carries one sentence naming the
+incident or scenario that triggered it.

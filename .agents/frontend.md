@@ -28,7 +28,8 @@ client — if a page needs different data, the controller's props change, not a 
 | Rendering server HTML | run it through `dompurify` first | raw `dangerouslySetInnerHTML` |
 
 Stack is React 19 + Tailwind 3. Never put an API key or secret in frontend code — it ships to
-the browser; call the Laravel backend instead. Never edit `ziggy-routes.js` (generated).
+the browser; call the Laravel backend instead. Never edit `resources/js/ziggy.js` (generated);
+regenerate it with `php artisan ziggy:generate` instead.
 
 ## The nav allowlist trap
 

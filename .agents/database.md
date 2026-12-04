@@ -35,4 +35,7 @@ test run can't corrupt your local data. Before running e2e, seed its DB:
 ## When you're done
 
 Run the migration against SQLite (in the test env) and confirm `composer test` is green — that
-proves it works on the connection CI uses. Full checklist: [testing.md](testing.md).
+proves it works on the connection CI uses. CI never runs migrations on MySQL/MariaDB, so the
+MySQL half of the "both" rule is unverified by any gate: after the user approves running it,
+also migrate the local MariaDB dev DB before calling a migration done. Full checklist:
+[testing.md](testing.md).
